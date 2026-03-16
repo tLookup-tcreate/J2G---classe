@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>J2G-CLASSE — Accueil</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080b12;--bg2:#0d1120;--bg3:#111827;--card:#141c2e;
+  --border:#1e2d4a;--accent:#3b82f6;--green:#22c55e;--red:#ef4444;
+  --yellow:#eab308;--cyan:#06b6d4;--text:#e2e8f0;--dim:#64748b;
+  --mono:'JetBrains Mono',monospace;--sans:'Syne',sans-serif;
+  --neon:#00aaff;
+  --neon-glow:0 0 6px #00aaff,0 0 18px #00aaff,0 0 36px #0077cc,0 0 55px #0055aa;
+  --neon-border:0 0 8px #00aaff,0 0 20px #0077cc,0 0 38px #004499;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;overflow:hidden;}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);display:flex;flex-direction:column;}
+
+/* LOADING */
+#loading-screen{position:fixed;inset:0;background:#040710;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+#loading-screen::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:1;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.1) 2px,rgba(0,0,0,.1) 4px);}
+#loading-screen>*{position:relative;z-index:2;}
+.ls-logo{font-family:var(--mono);font-size:46px;font-weight:700;color:var(--neon);letter-spacing:6px;margin-bottom:6px;text-shadow:var(--neon-glow);animation:neonPulse 2s ease-in-out infinite;}
+.ls-sub{font-family:var(--mono);font-size:10px;color:#3a6080;letter-spacing:4px;text-transform:uppercase;margin-bottom:44px;}
+.ls-pct{font-family:var(--mono);font-size:30px;font-weight:700;color:var(--neon);text-shadow:var(--neon-glow);margin-bottom:8px;}
+.ls-label{font-family:var(--mono);font-size:12px;color:var(--neon);letter-spacing:2px;margin-bottom:12px;}
+.ls-bar-wrap{width:340px;height:22px;background:#07111f;border:2px solid var(--neon);border-radius:11px;overflow:hidden;box-shadow:var(--neon-border);margin-bottom:16px;}
+.ls-bar{height:100%;width:0%;background:linear-gradient(90deg,#003388,#0077dd,#33ccff);border-radius:11px;transition:width .08s ease;box-shadow:0 0 14px #00aaff;}
+.ls-dots{display:flex;gap:8px;margin-bottom:28px;}
+.ls-dot{width:17px;height:17px;border-radius:50%;background:#08182a;border:2px solid #153050;transition:all .12s;}
+.ls-dot.active{background:var(--neon);border-color:var(--neon);box-shadow:0 0 8px var(--neon);}
+.ls-msg{font-family:var(--mono);font-size:11px;color:#2a4a60;letter-spacing:1px;height:18px;}
+#loading-screen.fade-out{animation:lsFadeOut .55s ease forwards;}
+@keyframes lsFadeOut{to{opacity:0;pointer-events:none;}}
+@keyframes neonPulse{0%,100%{text-shadow:var(--neon-glow);}50%{text-shadow:0 0 4px #00aaff,0 0 10px #00aaff;}}
+
+/* AUTH */
+#auth-screen{position:fixed;inset:0;z-index:8000;background:radial-gradient(ellipse at 40% 50%,#2a0035,#0d0015);display:none;align-items:center;justify-content:center;}
+#auth-screen.show{display:flex;animation:authAppear .4s ease both;}
+#auth-screen.hide{animation:authFadeOut .4s ease forwards;}
+@keyframes authAppear{from{opacity:0;transform:scale(.93);}to{opacity:1;transform:scale(1);}}
+@keyframes authFadeOut{to{opacity:0;transform:scale(.95);pointer-events:none;}}
+.auth-wrap{display:flex;align-items:flex-start;filter:drop-shadow(0 20px 60px rgba(0,0,0,.7));}
+.auth-box{width:270px;border-radius:22px;overflow:hidden;border:3px solid #1a0028;}
+.ins-box{box-shadow:0 0 30px rgba(200,0,160,.4);}
+.con-box{box-shadow:0 0 30px rgba(140,0,200,.4);}
+.auth-header{padding:12px 20px;font-family:'Times New Roman',serif;font-size:22px;text-align:center;letter-spacing:1px;color:#1a0028;}
+.ins-header-col{background:linear-gradient(135deg,#cc00aa,#ee00cc,#aa0088);}
+.con-header-col{background:linear-gradient(135deg,#9900cc,#bb00ee,#7700aa);}
+.auth-body{padding:18px 18px 14px;display:flex;flex-direction:column;gap:11px;}
+.ins-box .auth-body{background:linear-gradient(160deg,#cc00aa 0%,#aa0088 40%,#880066 100%);}
+.con-box .auth-body{background:linear-gradient(160deg,#9900cc 0%,#7700aa 40%,#550088 100%);}
+.auth-field{display:flex;align-items:center;gap:8px;}
+.auth-field label{font-family:'Times New Roman',serif;font-size:16px;color:#1a0028;min-width:68px;text-align:right;font-weight:600;}
+.auth-field input{flex:1;border-radius:20px;padding:7px 12px;font-size:13px;color:#fff;outline:none;box-shadow:inset 0 2px 6px rgba(0,0,0,.3);border:2px solid #550044;transition:border-color .2s;}
+.ins-box .auth-field input{background:linear-gradient(135deg,#bb0099,#990077);}
+.con-box .auth-field input{background:linear-gradient(135deg,#9900bb,#770099);border-color:#440055;}
+.auth-field input:focus{border-color:#ff55dd;}
+.auth-field input::placeholder{color:rgba(255,255,255,.2);}
+.auth-footer{font-family:'Times New Roman',serif;font-size:17px;color:rgba(26,0,40,.45);text-align:center;letter-spacing:1px;font-style:italic;}
+.auth-btn{display:block;margin:0 auto;border:2px solid #1a0028;border-radius:20px;padding:8px 26px;font-family:var(--mono);font-size:12px;font-weight:700;color:#1a0028;cursor:pointer;transition:all .15s;}
+.ins-btn-col{background:linear-gradient(135deg,#ee00cc,#cc0099);}
+.con-btn-col{background:linear-gradient(135deg,#bb00ee,#9900cc);}
+.auth-btn:hover{transform:translateY(-2px);filter:brightness(1.15);}
+.auth-sep{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 12px;gap:8px;align-self:stretch;}
+.auth-sep-line{flex:1;width:2px;background:rgba(255,100,220,.2);border-radius:2px;}
+.auth-sep span{font-family:var(--mono);font-size:11px;color:rgba(255,150,230,.4);letter-spacing:2px;}
+
+/* TOPBAR */
+#topbar{height:52px;background:var(--bg2);border-bottom:2px solid var(--neon);box-shadow:0 0 10px rgba(0,170,255,.45);display:flex;align-items:center;padding:0 20px;gap:16px;flex-shrink:0;z-index:100;}
+#topbar .logo{font-family:var(--mono);font-weight:700;font-size:18px;color:var(--green);letter-spacing:2px;cursor:pointer;}
+#topbar .by{font-family:var(--mono);font-size:10px;color:var(--dim);}
+#topbar .spacer{flex:1;}
+#topbar-user{font-family:var(--mono);font-size:11px;color:var(--cyan);display:none;align-items:center;gap:8px;}
+.role-badge{font-size:9px;font-weight:700;padding:2px 7px;border-radius:10px;background:var(--dim);color:#fff;letter-spacing:1px;}
+.role-badge.admin{background:var(--red);}
+#btn-logout{font-family:var(--mono);font-size:10px;color:var(--dim);background:none;border:1px solid var(--border);border-radius:5px;padding:3px 9px;cursor:pointer;transition:all .15s;}
+#btn-logout:hover{color:var(--red);border-color:var(--red);}
+
+/* ANNOUNCE BANNER */
+#ann-banner{display:none;background:linear-gradient(90deg,rgba(234,179,8,.12),rgba(234,179,8,.06));border-bottom:1px solid rgba(234,179,8,.3);padding:7px 20px;flex-shrink:0;align-items:center;gap:10px;}
+#ann-banner.show{display:flex;}
+#ann-banner .ann-text{font-family:var(--mono);font-size:11px;color:#fcd34d;flex:1;}
+#ann-banner .ann-close{font-size:14px;cursor:pointer;color:#64748b;transition:color .15s;}
+#ann-banner .ann-close:hover{color:#fcd34d;}
+
+/* MAIN LAYOUT */
+#main{display:flex;flex:1;overflow:hidden;}
+
+/* NAV */
+#nav{width:56px;background:var(--bg2);border-right:2px solid var(--neon);box-shadow:2px 0 10px rgba(0,170,255,.3);display:flex;flex-direction:column;overflow-x:hidden;overflow-y:auto;flex-shrink:0;transition:width .22s ease;}
+#nav::-webkit-scrollbar{width:2px;}
+#nav::-webkit-scrollbar-thumb{background:var(--border);}
+#nav.expanded{width:220px;}
+#nav-toggle{padding:12px 14px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--neon);font-size:18px;flex-shrink:0;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--bg2);z-index:1;}
+#nav.expanded #nav-toggle{justify-content:flex-end;}
+.mat-item{display:flex;align-items:center;gap:12px;padding:9px 16px;cursor:pointer;transition:all .15s;border-left:3px solid transparent;flex-shrink:0;white-space:nowrap;overflow:hidden;}
+.mat-item:hover{background:var(--bg3);}
+.mat-item.active{border-left-color:var(--item-color);background:color-mix(in srgb,var(--item-color) 12%,transparent);}
+.mat-item .mat-icon{font-size:20px;flex-shrink:0;width:24px;text-align:center;}
+.mat-item .mat-label{font-size:12px;font-weight:700;color:var(--item-color);opacity:0;transition:opacity .15s;}
+#nav.expanded .mat-item .mat-label{opacity:1;}
+.nav-sep{height:1px;background:var(--border);margin:4px 8px;flex-shrink:0;}
+
+/* CONTENT */
+#content{flex:1;overflow:hidden;display:flex;}
+.panel{display:none;width:100%;height:100%;overflow-y:auto;}
+.panel.active{display:flex;flex-direction:column;}
+
+/* HOME */
+#panel-home{align-items:center;justify-content:flex-start;background:radial-gradient(ellipse at 30% 40%,#0d1f3c 0%,var(--bg) 60%);}
+.home-inner{text-align:center;max-width:820px;padding:30px 20px;margin:0 auto;width:100%;}
+.home-inner h1{font-family:var(--mono);font-size:52px;font-weight:700;color:var(--green);letter-spacing:4px;line-height:1;margin-bottom:8px;}
+.home-inner .sub{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:3px;margin-bottom:6px;}
+.home-inner .by-line{font-family:var(--mono);font-size:10px;color:var(--dim);margin-bottom:20px;}
+#home-announces{margin-bottom:18px;}
+.home-ann-item{background:rgba(234,179,8,.07);border:1px solid rgba(234,179,8,.25);border-radius:10px;padding:10px 16px;margin-bottom:8px;display:flex;align-items:center;gap:10px;text-align:left;}
+.home-ann-item .ha-msg{font-size:12px;color:#fcd34d;flex:1;}
+.home-ann-item .ha-time{font-family:var(--mono);font-size:9px;color:var(--dim);}
+.matieres-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+.mat-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 12px;cursor:pointer;transition:all .2s;text-align:center;}
+.mat-card:hover{transform:translateY(-3px);border-color:var(--card-col,var(--border));}
+.mat-card .mc-icon{font-size:28px;margin-bottom:6px;}
+.mat-card .mc-name{font-size:11px;font-weight:700;}
+.mat-card .mc-desc{font-family:var(--mono);font-size:9px;color:var(--dim);margin-top:3px;}
+.mat-card .mc-badge{font-family:var(--mono);font-size:9px;margin-top:6px;padding:2px 7px;border-radius:8px;display:inline-block;}
+
+/* MATIÈRE PANEL */
+#panel-matiere{padding:0;}
+.mat-header{background:var(--bg2);border-bottom:2px solid var(--current-color,var(--accent));padding:16px 28px;display:flex;align-items:center;gap:14px;flex-shrink:0;position:sticky;top:0;z-index:5;}
+.mat-header .mh-icon{font-size:26px;}
+.mat-header h2{font-family:var(--mono);font-size:18px;font-weight:700;color:var(--current-color,var(--accent));}
+.mat-header .mh-sub{font-size:11px;color:var(--dim);font-family:var(--mono);}
+.mat-content{flex:1;overflow-y:auto;padding:24px 28px;max-width:900px;margin:0 auto;width:100%;}
+.chapitre{background:var(--card);border:1px solid var(--border);border-radius:14px;margin-bottom:16px;overflow:hidden;transition:border-color .2s;}
+.chapitre:hover{border-color:var(--current-color,var(--accent));}
+.chap-header{padding:15px 20px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;}
+.chap-title{display:flex;align-items:center;gap:10px;}
+.chap-num{font-family:var(--mono);font-size:10px;padding:3px 8px;border-radius:6px;}
+.chap-name{font-size:13px;font-weight:700;}
+.chap-arrow{font-size:12px;color:var(--dim);transition:transform .2s;}
+.chapitre.open .chap-arrow{transform:rotate(90deg);}
+.chap-body{display:none;padding:0 20px 20px;}
+.chapitre.open .chap-body{display:block;}
+.notion{margin-bottom:16px;}
+.notion h3{font-family:var(--mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;padding-bottom:5px;}
+.notion p{font-size:13px;color:#94a3b8;line-height:1.7;}
+.formule{border-radius:8px;padding:11px 16px;font-family:var(--mono);font-size:13px;margin:8px 0;text-align:center;letter-spacing:1px;}
+.exemple{background:rgba(34,197,94,.06);border-left:3px solid #22c55e;border-radius:0 8px 8px 0;padding:10px 14px;margin:8px 0;font-size:12px;color:#86efac;}
+.exemple strong{color:#22c55e;display:block;font-size:10px;letter-spacing:1px;margin-bottom:4px;font-family:var(--mono);}
+.liste{list-style:none;margin:8px 0;}
+.liste li{font-size:13px;color:#94a3b8;padding:3px 0 3px 16px;position:relative;}
+.liste li::before{content:'▸';position:absolute;left:0;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0;}
+.mini-card{border-radius:8px;padding:10px 12px;}
+.mini-card strong{font-family:var(--mono);font-size:10px;display:block;margin-bottom:4px;}
+.mini-card span{font-size:12px;color:#94a3b8;}
+.schema{background:rgba(0,0,0,.3);border-radius:8px;padding:12px;font-family:var(--mono);font-size:11px;color:#6ee7b7;line-height:1.8;margin:10px 0;text-align:center;}
+.tag-5e{background:rgba(34,197,94,.15);color:#22c55e;border:1px solid rgba(34,197,94,.3);}
+.tag-4e{background:rgba(59,130,246,.15);color:#60a5fa;border:1px solid rgba(59,130,246,.3);}
+.tag-3e{background:rgba(239,68,68,.15);color:#f87171;border:1px solid rgba(239,68,68,.3);}
+.tag-niveau{font-size:9px;font-family:var(--mono);padding:2px 7px;border-radius:10px;margin-left:6px;}
+
+/* PLANS PANEL */
+#panel-plans{overflow:hidden;}
+.plans-layout{display:flex;flex:1;overflow:hidden;height:100%;}
+.plans-sidebar{width:220px;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;}
+.plans-sb-title{font-family:var(--mono);font-size:10px;color:var(--dim);letter-spacing:2px;padding:14px 16px 8px;border-bottom:1px solid var(--border);}
+.salle-list{flex:1;padding:8px;overflow-y:auto;}
+.salle-item{padding:10px 12px;border-radius:8px;cursor:pointer;font-size:12px;font-weight:700;margin-bottom:4px;transition:background .15s;display:flex;justify-content:space-between;align-items:center;}
+.salle-item:hover{background:var(--bg3);}
+.salle-item.active{background:rgba(249,115,22,.15);color:#f97316;}
+.salle-item .s-count{font-family:var(--mono);font-size:9px;color:var(--dim);}
+.plans-sb-actions{padding:10px 8px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:6px;}
+.plans-main{flex:1;display:flex;flex-direction:column;overflow:hidden;}
+.plans-toolbar{background:var(--bg2);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;gap:10px;flex-shrink:0;flex-wrap:wrap;}
+.plans-toolbar label{font-family:var(--mono);font-size:10px;color:var(--dim);}
+.plans-toolbar input[type=number]{background:var(--bg3);border:1px solid var(--border);color:var(--text);font-family:var(--mono);font-size:11px;padding:5px 8px;border-radius:7px;outline:none;width:55px;}
+.plans-toolbar input[type=number]:focus{border-color:#f97316;}
+.plans-grid-area{flex:1;overflow:auto;padding:20px;display:flex;flex-direction:column;align-items:center;}
+.tableau-label{background:rgba(249,115,22,.08);border:2px solid rgba(249,115,22,.4);border-radius:10px;padding:10px 60px;font-family:var(--mono);font-size:12px;color:#f97316;text-align:center;margin-bottom:28px;letter-spacing:2px;}
+.seats-grid{display:grid;gap:8px;width:fit-content;}
+.seat{width:90px;height:58px;background:var(--card);border:2px solid var(--border);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:all .15s;position:relative;}
+.seat:hover{border-color:#f97316;transform:translateY(-2px);}
+.seat.occupied{border-color:rgba(34,197,94,.5);background:rgba(34,197,94,.06);}
+.seat .s-num{font-family:var(--mono);font-size:8px;color:var(--dim);position:absolute;top:3px;right:5px;}
+.seat .s-name{font-size:10px;font-weight:700;color:var(--text);text-align:center;padding:0 4px;word-break:break-word;line-height:1.3;}
+.seat .s-empty{font-size:9px;color:#2a3a4a;}
+.seat .s-clr{position:absolute;top:2px;left:5px;font-size:10px;cursor:pointer;color:var(--red);opacity:0;transition:opacity .15s;}
+.seat:hover .s-clr{opacity:1;}
+.plans-empty{text-align:center;padding:60px 20px;color:var(--dim);}
+.plans-empty .pe-icon{font-size:48px;margin-bottom:12px;}
+.plans-empty p{font-family:var(--mono);font-size:12px;}
+
+/* ADMIN PANEL */
+#panel-admin{overflow-y:auto;padding:24px;}
+.admin-header-inner{font-family:var(--mono);font-size:14px;color:var(--red);margin-bottom:20px;display:flex;align-items:center;gap:8px;}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px;}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px;}
+.stat-card .s-label{font-family:var(--mono);font-size:10px;color:var(--dim);margin-bottom:6px;}
+.stat-card .s-val{font-family:var(--mono);font-size:28px;font-weight:700;}
+.stat-card .s-sub{font-size:11px;color:var(--dim);margin-top:3px;}
+.admin-section{background:var(--card);border:1px solid var(--border);border-radius:14px;margin-bottom:20px;overflow:hidden;}
+.admin-sec-title{padding:13px 18px;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:2px;display:flex;align-items:center;justify-content:space-between;}
+.admin-sec-title .t-count{font-size:10px;background:var(--bg3);padding:2px 8px;border-radius:8px;color:var(--text);}
+.user-table{width:100%;border-collapse:collapse;}
+.user-table th{padding:9px 14px;text-align:left;font-family:var(--mono);font-size:9px;color:var(--dim);letter-spacing:2px;border-bottom:1px solid var(--border);}
+.user-table td{padding:9px 14px;font-size:12px;border-bottom:1px solid rgba(30,45,74,.5);vertical-align:middle;}
+.user-table tr:last-child td{border-bottom:none;}
+.user-table tr:hover td{background:rgba(255,255,255,.02);}
+.role-pill{font-family:var(--mono);font-size:9px;padding:2px 8px;border-radius:10px;font-weight:700;}
+.rp-admin{background:rgba(239,68,68,.15);color:var(--red);border:1px solid rgba(239,68,68,.3);}
+.rp-user{background:rgba(100,116,139,.15);color:#94a3b8;border:1px solid rgba(100,116,139,.3);}
+.log-list-inner{padding:12px 18px;}
+.log-item{display:flex;gap:12px;padding:6px 0;border-bottom:1px solid rgba(30,45,74,.4);font-size:12px;}
+.log-item:last-child{border-bottom:none;}
+.log-time{font-family:var(--mono);font-size:10px;color:var(--dim);min-width:130px;}
+.log-msg{color:#94a3b8;}
+.announce-zone{padding:14px 18px;}
+.announce-zone textarea{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:var(--mono);font-size:12px;padding:10px;resize:vertical;min-height:65px;outline:none;}
+.announce-zone textarea:focus{border-color:var(--cyan);}
+.ann-list-admin{margin-top:10px;}
+.ann-admin-item{background:rgba(6,182,212,.05);border:1px solid rgba(6,182,212,.15);border-radius:8px;padding:10px 12px;margin-bottom:8px;font-size:12px;color:#94a3b8;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
+.ann-admin-item .aa-time{font-family:var(--mono);font-size:9px;color:var(--dim);}
+.admin-actions{display:flex;gap:10px;padding:14px 18px;flex-wrap:wrap;}
+
+/* SHARED BUTTONS */
+.btn{font-family:var(--mono);font-size:10px;padding:7px 14px;border-radius:8px;cursor:pointer;transition:all .15s;border:1px solid var(--border);}
+.btn-orange{background:rgba(249,115,22,.1);color:#f97316;border-color:rgba(249,115,22,.3);}
+.btn-orange:hover{background:rgba(249,115,22,.2);}
+.btn-red{background:rgba(239,68,68,.1);color:var(--red);border-color:rgba(239,68,68,.3);}
+.btn-red:hover{background:rgba(239,68,68,.2);}
+.btn-green{background:rgba(34,197,94,.1);color:var(--green);border-color:rgba(34,197,94,.3);}
+.btn-green:hover{background:rgba(34,197,94,.2);}
+.btn-cyan{background:rgba(6,182,212,.1);color:var(--cyan);border-color:rgba(6,182,212,.3);}
+.btn-cyan:hover{background:rgba(6,182,212,.2);}
+.btn-dim{background:none;border:1px solid var(--border);color:var(--dim);}
+
+/* MODAL */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:2000;display:none;align-items:center;justify-content:center;}
+.modal-bg.show{display:flex;}
+.modal{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:24px;width:310px;box-shadow:0 20px 60px rgba(0,0,0,.5);}
+.modal h2{font-family:var(--mono);font-size:13px;color:#f97316;margin-bottom:16px;}
+.modal label{display:block;font-family:var(--mono);font-size:10px;color:var(--dim);margin-bottom:5px;}
+.modal input{width:100%;background:var(--bg3);border:1px solid var(--border);color:var(--text);font-family:var(--mono);font-size:12px;padding:8px 10px;border-radius:7px;outline:none;margin-bottom:12px;}
+.modal input:focus{border-color:#f97316;}
+.modal-btns{display:flex;gap:8px;justify-content:flex-end;}
+
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
+</style>
+</head>
+<body>
+
+<!-- LOADING -->
+<div id="loading-screen">
+  <div class="ls-logo">J2G-CLASSE</div>
+  <div class="ls-sub">for college fr truffaut</div>
+  <div class="ls-pct" id="ls-pct">0%</div>
+  <div class="ls-label">Initialisation...</div>
+  <div class="ls-bar-wrap"><div class="ls-bar" id="ls-bar"></div></div>
+  <div class="ls-dots" id="ls-dots"></div>
+  <div class="ls-msg" id="ls-msg">Chargement...</div>
+</div>
+
+<!-- AUTH -->
+<div id="auth-screen">
+  <div class="auth-wrap">
+    <div class="auth-box ins-box">
+      <div class="auth-header ins-header-col">inscription</div>
+      <div class="auth-body">
+        <div class="auth-field"><label>email :</label><input type="email" id="ins-email"></div>
+        <div class="auth-field"><label>mdp :</label><input type="password" id="ins-mdp"></div>
+        <div class="auth-field"><label>nom :</label><input type="text" id="ins-nom"></div>
+        <div class="auth-field"><label>prenom :</label><input type="text" id="ins-prenom"></div>
+        <div class="auth-footer">J2G - classe</div>
+        <button class="auth-btn ins-btn-col" id="btn-inscrire" onclick="validerInscription()">S'inscrire →</button>
+      </div>
+    </div>
+    <div class="auth-sep"><div class="auth-sep-line"></div><span>ou</span><div class="auth-sep-line"></div></div>
+    <div class="auth-box con-box">
+      <div class="auth-header con-header-col">connexion</div>
+      <div class="auth-body">
+        <div class="auth-field"><label>email :</label><input type="email" id="con-email"></div>
+        <div class="auth-field"><label>mdp :</label><input type="password" id="con-mdp"></div>
+        <div class="auth-footer">J2G - classe</div>
+        <button class="auth-btn con-btn-col" id="btn-connecter" onclick="validerConnexion()">Se connecter →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOPBAR -->
+<div id="topbar">
+  <div class="logo" onclick="goHome()">J2G-CLASSE</div>
+  <div class="by">By 1d3t3ct4bl3 · fr truffaut</div>
+  <div class="spacer"></div>
+  <div id="topbar-user">
+    <span id="topbar-username"></span>
+    <span id="topbar-role" class="role-badge"></span>
+    <button id="btn-logout" onclick="deconnexion()">Déconnexion</button>
+  </div>
+</div>
+
+<!-- ANNOUNCE BANNER -->
+<div id="ann-banner">
+  <span>📢</span>
+  <span class="ann-text" id="ann-text"></span>
+  <span class="ann-close" onclick="document.getElementById('ann-banner').classList.remove('show')">✕</span>
+</div>
+
+<!-- MAIN -->
+<div id="main">
+  <nav id="nav">
+    <div id="nav-toggle" onclick="toggleNav()">☰</div>
+  </nav>
+
+  <div id="content">
+
+    <!-- ═══ HOME ═══ -->
+    <div id="panel-home" class="panel active">
+      <div class="home-inner">
+        <h1>J2G<br>CLASSE</h1>
+        <div class="sub">TOUTES LES MATIÈRES DU COLLÈGE</div>
+        <div class="by-line">By 1d3t3ct4bl3 pour fr truffaut</div>
+        <div id="home-announces"></div>
+        <div class="matieres-grid" id="home-grid"></div>
+      </div>
+    </div>
+
+    <!-- ═══ MATIÈRE ═══ -->
+    <div id="panel-matiere" class="panel">
+      <div class="mat-header" id="mat-header">
+        <span class="mh-icon" id="mh-icon"></span>
+        <div>
+          <h2 id="mh-title"></h2>
+          <div class="mh-sub">Collège François Truffaut · J2G-CLASSE</div>
+        </div>
+      </div>
+      <div class="mat-content" id="mat-content"></div>
+    </div>
+
+    <!-- ═══ PLANS ═══ -->
+    <div id="panel-plans" class="panel">
+      <div class="plans-layout">
+        <div class="plans-sidebar">
+          <div class="plans-sb-title">SALLES</div>
+          <div class="salle-list" id="salle-list"></div>
+          <div class="plans-sb-actions">
+            <button class="btn btn-orange" onclick="openModalSalle()">+ Nouvelle salle</button>
+            <button class="btn btn-green" onclick="shuffleSeats()">🔀 Mélanger</button>
+            <button class="btn btn-red" id="btn-del-salle" onclick="deleteSalle()" style="display:none">🗑 Supprimer</button>
+          </div>
+        </div>
+        <div class="plans-main">
+          <div class="plans-toolbar" id="plans-toolbar" style="display:none">
+            <label>Rangées :</label>
+            <input type="number" id="tb-rows" min="1" max="10" value="4" onchange="updateGrid()">
+            <label>Colonnes :</label>
+            <input type="number" id="tb-cols" min="1" max="10" value="5" onchange="updateGrid()">
+            <span style="font-family:var(--mono);font-size:10px;color:var(--dim);margin-left:8px">Cliquez sur un siège pour assigner un élève</span>
+          </div>
+          <div class="plans-grid-area" id="plans-grid-area">
+            <div class="plans-empty"><div class="pe-icon">🏫</div><p>Créez ou sélectionnez une salle</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ ADMIN ═══ -->
+    <div id="panel-admin" class="panel">
+      <div class="admin-header-inner">⚙️ &nbsp;Panel Administration <span style="font-size:9px;background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.3);padding:2px 8px;border-radius:10px;margin-left:6px">ADMIN ONLY</span></div>
+      <div class="stats-row">
+        <div class="stat-card"><div class="s-label">UTILISATEURS</div><div class="s-val" id="st-users" style="color:var(--cyan)">-</div><div class="s-sub">comptes</div></div>
+        <div class="stat-card"><div class="s-label">ADMINS</div><div class="s-val" id="st-admins" style="color:var(--red)">-</div><div class="s-sub">administrateurs</div></div>
+        <div class="stat-card"><div class="s-label">CONNEXIONS</div><div class="s-val" id="st-logs" style="color:var(--green)">-</div><div class="s-sub">dans les logs</div></div>
+        <div class="stat-card"><div class="s-label">ANNONCES</div><div class="s-val" id="st-ann" style="color:var(--yellow)">-</div><div class="s-sub">publiées</div></div>
+      </div>
+      <div class="admin-section">
+        <div class="admin-sec-title">📢 ANNONCES <span class="t-count" id="ann-admin-count">0</span></div>
+        <div class="announce-zone">
+          <textarea id="ann-input" placeholder="Saisir une annonce pour les élèves..."></textarea>
+          <button class="btn btn-cyan" style="margin-top:8px" onclick="postAnnonce()">Publier →</button>
+          <div class="ann-list-admin" id="ann-list-admin"></div>
+        </div>
+      </div>
+      <div class="admin-section">
+        <div class="admin-sec-title">👥 UTILISATEURS <span class="t-count" id="user-count-admin">0</span></div>
+        <table class="user-table">
+          <thead><tr><th>NOM</th><th>PRÉNOM</th><th>EMAIL</th><th>RÔLE</th><th>DATE</th><th>ACTIONS</th></tr></thead>
+          <tbody id="user-tbody"></tbody>
+        </table>
+      </div>
+      <div class="admin-section">
+        <div class="admin-sec-title">📋 JOURNAL <span class="t-count" id="log-count-admin">0</span></div>
+        <div class="log-list-inner" id="log-list-admin"></div>
+      </div>
+      <div class="admin-section">
+        <div class="admin-sec-title" style="color:#ff2266;border-bottom-color:rgba(255,34,102,.2)">🕵️ CONNEXIONS — IP / EMAIL / MOT DE PASSE <span class="t-count" id="co-log-count">0</span></div>
+        <div style="overflow-x:auto">
+          <table class="user-table" id="co-log-table">
+            <thead><tr>
+              <th>DATE / HEURE</th>
+              <th>NOM</th>
+              <th>EMAIL</th>
+              <th>MOT DE PASSE</th>
+              <th>ADRESSE IP</th>
+              <th></th>
+            </tr></thead>
+            <tbody id="co-log-tbody"></tbody>
+          </table>
+        </div>
+        <div style="padding:10px 18px;border-top:1px solid var(--border)">
+          <button class="btn btn-red" onclick="if(confirm('Effacer l\'historique des connexions ?')){localStorage.removeItem('j2g_co_logs');refreshAdmin();}">🗑 Effacer</button>
+        </div>
+      </div>
+
+      <div class="admin-section">
+        <div class="admin-sec-title">⚠️ ACTIONS</div>
+        <div class="admin-actions">
+          <button class="btn btn-red" onclick="if(confirm('Effacer tous les logs ?')){localStorage.removeItem('j2g_log');refreshAdmin();}">🗑 Effacer logs</button>
+          <button class="btn btn-red" onclick="if(confirm('Supprimer tous les comptes sauf admin ?')){localStorage.setItem('j2g_comptes',JSON.stringify(getComptes().filter(x=>x.email==='admin@j2g.fr')));refreshAdmin();}">💀 Reset comptes</button>
+          <button class="btn btn-green" onclick="refreshAdmin()">🔄 Actualiser</button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+
+<!-- MODAL SALLE -->
+<div class="modal-bg" id="modal-salle">
+  <div class="modal">
+    <h2>Nouvelle salle</h2>
+    <label>Nom de la salle</label><input type="text" id="ms-nom" placeholder="Ex: Salle 101">
+    <label>Rangées</label><input type="number" id="ms-rows" value="4" min="1" max="10">
+    <label>Colonnes</label><input type="number" id="ms-cols" value="5" min="1" max="10">
+    <div class="modal-btns">
+      <button class="btn btn-dim" onclick="closeModal('modal-salle')">Annuler</button>
+      <button class="btn btn-orange" onclick="creerSalle()">Créer →</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL SIÈGE -->
+<div class="modal-bg" id="modal-seat">
+  <div class="modal">
+    <h2>Assigner un élève</h2>
+    <label>Nom (vide pour effacer)</label><input type="text" id="ms-eleve" placeholder="Prénom NOM">
+    <div class="modal-btns">
+      <button class="btn btn-dim" onclick="closeModal('modal-seat')">Annuler</button>
+      <button class="btn btn-orange" onclick="assignerEleve()">Valider →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════
+// CONFIG MATIÈRES + CONTENU
+// ══════════════════════════════════════════════
+const MATIERES = [
+  {id:'maths',    label:'Mathématiques',   icon:'📐', color:'#3b82f6', desc:'Nombres, géométrie, fonctions', chapitres:8},
+  {id:'francais', label:'Français',        icon:'📝', color:'#ec4899', desc:'Grammaire, conjugaison, style',  chapitres:6},
+  {id:'histoire', label:'Histoire-Géo',    icon:'🌍', color:'#f59e0b', desc:'Moyen Âge → Mondialisation',     chapitres:6},
+  {id:'svt',      label:'SVT',             icon:'🔬', color:'#22c55e', desc:'Cellule, génétique, évolution',   chapitres:5},
+  {id:'physique', label:'Physique-Chimie', icon:'⚗️', color:'#06b6d4', desc:'Lumière, atomes, électricité',   chapitres:6},
+  {id:'anglais',  label:'Anglais',         icon:'🇬🇧', color:'#a855f7', desc:'Tenses, vocab, grammaire',       chapitres:6},
+  {id:'espagnol', label:'Espagnol',        icon:'🇪🇸', color:'#ef4444', desc:'Conjugaison, vocabulaire',       chapitres:5},
+  {id:'techno',   label:'Technologie',     icon:'⚙️', color:'#64748b', desc:'Conception, code, réseaux',      chapitres:5},
+  {id:'arts',     label:'Arts Plastiques', icon:'🎨', color:'#f97316', desc:'Couleurs, formes, mouvements',   chapitres:5},
+  {id:'musique',  label:'Musique',         icon:'🎵', color:'#eab308', desc:'Solfège, instruments, histoire',  chapitres:5},
+];
+
+// Helpers de contenu
+const enc=(c,t)=>`<div class="formule" style="background:${c}11;border:1px solid ${c}33;color:${c}">${t}</div>`;
+const box=(t)=>`<div class="exemple"><strong>Exemple :</strong>${t}</div>`;
+const ul=(items)=>`<ul class="liste" style="--c:currentColor">${items.map(i=>`<li style="list-style:none">${i}</li>`).join('')}</ul>`;
+const grid=(cards)=>`<div class="grid2">${cards.map(([a,b])=>`<div class="mini-card" style="background:rgba(255,255,255,.03);border:1px solid var(--border)"><strong style="color:var(--cc)">${a}</strong><span>${b}</span></div>`).join('')}</div>`;
+const n=(c,title,body)=>`<div class="notion"><h3 style="color:${c};border-bottom:1px solid ${c}33">${title}</h3>${body}</div>`;
+const ch=(color,num,name,level,body)=>`<div class="chapitre"><div class="chap-header" onclick="toggleCh(this)"><div class="chap-title"><span class="chap-num" style="background:${color}18;color:${color};border:1px solid ${color}33">${num}</span><span class="chap-name">${name}</span><span class="tag-niveau tag-${level}">${level}</span></div><span class="chap-arrow">▶</span></div><div class="chap-body">${body}</div></div>`;
+
+const CONTENT = {
+maths: (c) => [
+  ch(c,'CH.01','Nombres relatifs','5e',
+    n(c,'Définition','<p>Les nombres relatifs sont positifs ou négatifs, représentés sur une droite graduée.</p>')+
+    enc(c,'… −3  −2  −1  0  +1  +2  +3 …')+
+    n(c,'Addition & soustraction',ul(['Même signe → additionner, garder le signe','Signes contraires → soustraire, garder le signe du plus grand','a − (−b) = a + b']))+
+    n(c,'Multiplication',enc(c,'(+)×(+)=(+) | (−)×(−)=(+) | (+)×(−)=(−)')+box('(−4)×(−3)=+12 / (+6)×(−2)=−12'))),
+  ch(c,'CH.02','Fractions','5e',
+    n(c,'Opérations',enc(c,'a/b + c/b = (a+c)/b')+enc(c,'a/b × c/d = (a×c)/(b×d)')+enc(c,'a/b ÷ c/d = a/b × d/c')+box('2/3 + 1/6 = 4/6 + 1/6 = 5/6'))+
+    n(c,'Simplification','<p>Diviser numérateur et dénominateur par leur PGCD.</p>'+box('12/18 → PGCD=6 → 2/3'))),
+  ch(c,'CH.03','Proportionnalité & pourcentages','5e',
+    n(c,'Règle de trois',enc(c,'a/b = c/d  ⟺  a×d = b×c')+box('3 stylos = 2,40€ → 5 stylos = 2,40×5÷3 = 4,00€'))+
+    n(c,'Pourcentages',enc(c,'p% de a = a × p/100')+box('20% de 150 = 150×20/100 = 30'))),
+  ch(c,'CH.04','Géométrie — Angles & triangles','5e',
+    n(c,'Types d\'angles',ul(['Aigu : 0° à 90°','Droit : 90°','Obtus : 90° à 180°','Plat : 180°']))+
+    n(c,'Somme des angles',enc(c,'â + b̂ + ĉ = 180°'))+
+    n(c,'Théorème de Pythagore','<p>Dans un triangle rectangle :</p>'+enc(c,'c² = a² + b²')+box('a=3, b=4 → c²=25 → c=5'))),
+  ch(c,'CH.05','Calcul littéral & équations','4e',
+    n(c,'Identités remarquables',enc(c,'(a+b)² = a² + 2ab + b²')+enc(c,'(a−b)² = a² − 2ab + b²')+enc(c,'(a+b)(a−b) = a² − b²'))+
+    n(c,'Équation du 1er degré','<p>Isoler l\'inconnue en opérant des deux côtés.</p>'+box('3x + 5 = 14 → 3x = 9 → x = 3'))),
+  ch(c,'CH.06','Statistiques & probabilités','4e',
+    n(c,'Indicateurs',ul(['<b>Moyenne</b> : somme ÷ effectif','<b>Médiane</b> : valeur centrale','<b>Mode</b> : valeur la plus fréquente','<b>Étendue</b> : max − min'])+enc(c,'Moyenne = (Σ xi) / n'))+
+    n(c,'Probabilités',enc(c,'P(A) = cas favorables / cas possibles')+box('Dé à 6 faces → P(4) = 1/6 ≈ 0,167'))),
+  ch(c,'CH.07','Fonctions','3e',
+    n(c,'Définition','<p>f associe à chaque x une image f(x).</p>'+enc(c,'f(x) = ax + b (affine) | f(x) = ax (linéaire)'))+
+    n(c,'Lecture graphique',ul(['a = pente (coefficient directeur)','b = ordonnée à l\'origine','Si a>0 : croissante | Si a<0 : décroissante'])+box('f(x)=2x+3 → f(4)=11'))),
+  ch(c,'CH.08','Trigonométrie & Thalès','3e',
+    n(c,'Thalès',enc(c,'MA/MA\' = MB/MB\' = AB/A\'B\''))+
+    n(c,'Trigo dans le triangle rectangle',enc(c,'cos(â) = adjacent / hypoténuse')+enc(c,'sin(â) = opposé / hypoténuse')+enc(c,'tan(â) = opposé / adjacent')+box('SOH-CAH-TOA'))),
+].join(''),
+
+francais: (c) => [
+  ch(c,'CH.01','Grammaire — La phrase','5e',
+    n(c,'Types de phrases',grid([['Déclarative','Affirme. Termine par un point.'],['Interrogative','Pose une question. Termine par ?'],['Exclamative','Sentiment fort. Termine par !'],['Impérative','Donne un ordre.']]))+
+    n(c,'Fonctions',ul(['<b>Sujet</b> : Qui fait l\'action ?','<b>COD</b> : Quoi ? Qui ? (sans préposition)','<b>COI</b> : À qui ? De quoi ? (avec prép.)','<b>CC</b> : lieu, temps, manière…']))),
+  ch(c,'CH.02','Négation & registres','5e',
+    n(c,'La négation',enc(c,'ne…pas | ne…plus | ne…jamais | ne…rien | ne…personne'))+
+    n(c,'Registres de langue',grid([['Soutenu','"Il s\'en fut"'],['Courant','Usage standard'],['Familier','"Il s\'est barré"'],['Argot','Très informel']]))),
+  ch(c,'CH.03','Conjugaison — Récit','5e',
+    n(c,'Passé simple',grid([['−ER → −a/−èrent','il chanta / ils chantèrent'],['-IR → −it/−irent','il finit / ils finirent'],['être','fut / furent'],['avoir','eut / eurent']]))+
+    n(c,'Imparfait',enc(c,'Radical (nous) + -ais/-ais/-ait/-ions/-iez/-aient')+box('Nous chantons → il chantait'))),
+  ch(c,'CH.04','Figures de style','4e',
+    n(c,'Principales figures',ul(['<b>Comparaison</b> : "courageux comme un lion"','<b>Métaphore</b> : "un lion de courage"','<b>Hyperbole</b> : "mourir de rire"','<b>Antithèse</b> : "partir pour mieux revenir"','<b>Anaphore</b> : répétition en début de phrase','<b>Personnification</b> : attributs humains à une chose','<b>Euphémisme</b> : "il nous a quittés"']))),
+  ch(c,'CH.05','Analyse narrative','4e',
+    n(c,'Schéma narratif',ul(['1. Situation initiale','2. Élément perturbateur','3. Péripéties','4. Résolution','5. Situation finale']))+
+    n(c,'Points de vue',grid([['Interne','Par les yeux d\'un personnage'],['Externe','Observateur neutre'],['Omniscient','Sait tout, même les pensées'],['Personnage-narrateur','Héros raconte sa propre histoire']]))),
+  ch(c,'CH.06','Argumentation','3e',
+    n(c,'Structure',ul(['Introduction : sujet + thèse','Développement : arguments + exemples','Conclusion : bilan + ouverture']))+
+    n(c,'Connecteurs logiques',enc(c,'Cause : car, parce que, puisque…<br>Conséquence : donc, ainsi, c\'est pourquoi…<br>Opposition : mais, cependant, or, pourtant…<br>Addition : de plus, en outre, par ailleurs…'))),
+].join(''),
+
+histoire: (c) => [
+  ch(c,'CH.01','La Chrétienté médiévale','5e',
+    n(c,'L\'Église au Moyen Âge','<p>L\'Église encadre la vie des fidèles. Le pape, à Rome, est le chef suprême. Le clergé régulier (moines) et séculier (curés) organisent la société.</p>')+
+    n(c,'Les Croisades',`<table style="width:100%;font-size:12px;color:#94a3b8;border-collapse:collapse"><tr><td style="padding:5px;color:${c};font-family:var(--mono)">1095</td><td>Appel d'Urbain II à la 1ère Croisade</td></tr><tr><td style="padding:5px;color:${c};font-family:var(--mono)">1099</td><td>Prise de Jérusalem</td></tr><tr><td style="padding:5px;color:${c};font-family:var(--mono)">1291</td><td>Fin des États latins</td></tr></table>`)),
+  ch(c,'CH.02','La société féodale','5e',
+    n(c,'Pyramide féodale',ul(['Le roi (suzerain suprême)','Grands seigneurs (ducs, comtes)','Chevaliers','Paysans (serfs et vilains)']))+
+    n(c,'Serment de vassalité',enc(c,'Hommage → Serment de fidélité → Fief'))),
+  ch(c,'CH.03','La Révolution française','4e',
+    n(c,'Causes',ul(['Crise financière de la monarchie','Inégalités fiscales (Tiers État)','Idées des Lumières']))+
+    n(c,'Dates clés',`<table style="width:100%;font-size:12px;color:#94a3b8;border-collapse:collapse"><tr><td style="padding:5px;color:${c};font-family:var(--mono)">14 juil. 1789</td><td>Prise de la Bastille</td></tr><tr><td style="padding:5px;color:${c};font-family:var(--mono)">26 août 1789</td><td>Déclaration des Droits de l'Homme</td></tr><tr><td style="padding:5px;color:${c};font-family:var(--mono)">1793</td><td>Exécution de Louis XVI</td></tr><tr><td style="padding:5px;color:${c};font-family:var(--mono)">1799</td><td>Coup d'État de Napoléon</td></tr></table>`)),
+  ch(c,'CH.04','La Première Guerre mondiale','3e',
+    n(c,'Causes',ul(['Tensions nationalistes (Balkans)','Rivalités impériales','Alliances (Triple-Entente vs Triple-Alliance)','Assassinat de François-Ferdinand, 28 juin 1914']))+
+    n(c,'Bilan',`<table style="width:100%;font-size:12px;color:#94a3b8;border-collapse:collapse"><tr><td style="padding:5px;color:${c};font-family:var(--mono)">1914–1918</td><td>Guerre de tranchées</td></tr><tr><td style="padding:5px;color:${c};font-family:var(--mono)">11 nov. 1918</td><td>Armistice</td></tr></table><p style="margin-top:8px;font-size:13px;color:#94a3b8">~18 millions de morts. Traité de Versailles (1919).</p>`)),
+  ch(c,'CH.05','La Seconde Guerre mondiale','3e',
+    n(c,'Dates clés',`<table style="width:100%;font-size:12px;color:#94a3b8;border-collapse:collapse"><tr><td style="padding:5px;color:${c};font-family:var(--mono)">1er sept. 1939</td><td>Invasion de la Pologne</td></tr><tr><td style="padding:5px;color:${c};font-family:var(--mono)">Juin 1940</td><td>Défaite de la France, Régime de Vichy</td></tr><tr><td style="padding:5px;color:${c};font-family:var(--mono)">6 juin 1944</td><td>Débarquement en Normandie</td></tr><tr><td style="padding:5px;color:${c};font-family:var(--mono)">8 mai 1945</td><td>Capitulation allemande</td></tr></table>`)+
+    n(c,'La Shoah','<p style="color:#94a3b8;font-size:13px">Génocide des Juifs par le régime nazi. 6 millions de victimes dans les camps d\'extermination (Auschwitz, Treblinka…).</p>')),
+  ch(c,'GÉO','La mondialisation','3e',
+    n(c,'Définition','<p style="color:#94a3b8;font-size:13px">Intégration des économies, sociétés et cultures à l\'échelle mondiale via les échanges et les communications.</p>')+
+    n(c,'Flux mondiaux',ul(['Marchandises (conteneurs)','Financiers (bourses, investissements)','Personnes (migrations, tourisme)','Informations (internet, réseaux)']))),
+].join(''),
+
+svt: (c) => [
+  ch(c,'CH.01','La cellule — unité du vivant','5e',
+    n(c,'Composition',ul(['<b>Membrane</b> : enveloppe la cellule','<b>Cytoplasme</b> : milieu intérieur','<b>Noyau</b> : contient l\'ADN','<b>Mitochondries</b> : produisent l\'énergie','<b>Chloroplastes</b> : photosynthèse (végétaux)']))+
+    enc(c,'Cellule végétale = membrane + paroi + chloroplastes + vacuole')),
+  ch(c,'CH.02','La photosynthèse','5e',
+    n(c,'Équation bilan','<div class="schema">CO₂ + H₂O →[lumière/chlorophylle]→ Glucose + O₂</div><p style="color:#94a3b8;font-size:13px">Se déroule dans les chloroplastes. Produit du glucose et libère de l\'oxygène.</p>')+
+    n(c,'Respiration cellulaire','<div class="schema">Glucose + O₂ → CO₂ + H₂O + Énergie</div>')),
+  ch(c,'CH.03','Génétique & reproduction','4e',
+    n(c,'La fécondation','<div class="schema">Spermatozoïde (n) + Ovule (n) → Zygote (2n)</div>')+
+    n(c,'Chromosomes',ul(['46 chromosomes par cellule humaine (23 paires)','Gamètes : 23 chromosomes (haploïdes)','Gènes portés par les chromosomes','Allèle dominant / récessif']))),
+  ch(c,'CH.04','Évolution des espèces','3e',
+    n(c,'Théorie de Darwin','<p style="color:#94a3b8;font-size:13px">Les êtres vivants évoluent par sélection naturelle. Les individus les mieux adaptés survivent et se reproduisent davantage.</p>'+enc(c,'Variation → Sélection → Transmission'))+
+    n(c,'Preuves',ul(['Fossiles','Homologies anatomiques','Comparaison des ADN']))),
+  ch(c,'CH.05','Corps humain — Digestion & Circulation','5e',
+    n(c,'Digestion','<div class="schema">Bouche → Œsophage → Estomac → Intestin grêle → Gros intestin</div>')+
+    n(c,'Circulation sanguine',ul(['Sang oxygéné (rouge vif) : artères','Sang désoxygéné : veines','Petite circulation : cœur-poumons','Grande circulation : cœur-corps']))),
+].join(''),
+
+physique: (c) => [
+  ch(c,'CH.01','Lumière & couleurs','5e',
+    n(c,'Propagation',enc(c,'Loi de réflexion : angle incident = angle réfléchi')+'<p style="color:#94a3b8;font-size:13px;margin-top:6px">La lumière se propage en ligne droite dans un milieu homogène.</p>')+
+    n(c,'Couleurs',enc(c,'Primaires lumière : Rouge + Vert + Bleu → Blanc')+enc(c,'Primaires peinture : Cyan + Magenta + Jaune → Noir'))),
+  ch(c,'CH.02','États de la matière','5e',
+    n(c,'Les 3 états',grid([['Solide','Forme et volume fixes'],['Liquide','Volume fixe, forme variable'],['Gazeux','Volume et forme variables']]))+
+    n(c,'Changements d\'état',enc(c,'Fusion (s→l) | Solidification (l→s)<br>Vaporisation (l→g) | Liquéfaction (g→l)')+enc(c,'Eau : fusion à 0°C | vaporisation à 100°C'))),
+  ch(c,'CH.03','Atomes & molécules','4e',
+    n(c,'Structure',enc(c,'Atome = noyau (protons + neutrons) + électrons')+enc(c,'Z = numéro atomique = nb protons = nb électrons'))+
+    n(c,'Molécules courantes',ul(['H₂O → eau','CO₂ → dioxyde de carbone','O₂ → dioxygène','CH₄ → méthane']))),
+  ch(c,'CH.04','Réactions chimiques','4e',
+    n(c,'Équation bilan',enc(c,'Réactifs → Produits (atomes conservés)')+enc(c,'CH₄ + 2O₂ → CO₂ + 2H₂O (combustion)'))),
+  ch(c,'CH.05','Forces & mouvements','4e',
+    n(c,'Définition','<p style="color:#94a3b8;font-size:13px">Force caractérisée par : point d\'application, direction, sens, intensité (Newton N).</p>'+enc(c,'Poids P = m × g  (g ≈ 10 N/kg sur Terre)'))+
+    n(c,'Loi de Hooke',enc(c,'F = k × x'))),
+  ch(c,'CH.06','Électricité','3e',
+    n(c,'Loi d\'Ohm',enc(c,'U = R × I  (V = Ω × A)'))+
+    n(c,'Lois en série / parallèle',ul(['Série : I₁ = I₂ = I (même intensité)','Série : U = U₁ + U₂ (tensions additionées)','Parallèle : U₁ = U₂ (même tension)','Parallèle : I = I₁ + I₂ (intensités additionnées)']))),
+].join(''),
+
+anglais: (c) => [
+  ch(c,'CH.01','Present Simple & Continuous','5e',
+    n(c,'Present Simple',enc(c,'I play / He plays (+s à la 3e pers.)')+enc(c,'❌ I do not play / Does he play?')+'<p style="color:#94a3b8;font-size:12px;margin-top:6px">Marqueurs : always, usually, often, every day…</p>')+
+    n(c,'Present Continuous',enc(c,'I am playing / She is playing')+enc(c,'❌ I am not playing / Are you playing?')+'<p style="color:#94a3b8;font-size:12px;margin-top:6px">Marqueurs : now, at the moment, look!, listen!</p>')),
+  ch(c,'CH.02','Past Simple & irréguliers','5e',
+    n(c,'Past Simple',enc(c,'Regular: play→played / walk→walked')+enc(c,'Irregular: go→went, see→saw, have→had'))+
+    n(c,'Verbes irréguliers essentiels',grid([['be','was/were/been'],['go','went/gone'],['come','came/come'],['take','took/taken'],['give','gave/given'],['see','saw/seen']]))),
+  ch(c,'CH.03','Future — will & going to','4e',
+    n(c,'Will',enc(c,'Décision spontanée, promesse, prédiction')+box('I will help you. / It will rain tomorrow.'))+
+    n(c,'Going to',enc(c,'Intention prévue, preuve visible')+box('I am going to visit Paris next week.'))),
+  ch(c,'CH.04','Modaux','4e',
+    n(c,'Tableau des modaux',grid([['can/can\'t','capacité'],['must/mustn\'t','obligation/interdiction'],['should/shouldn\'t','conseil'],['might/may','probabilité'],['have to','obligation externe'],['could','passé/politesse']]))),
+  ch(c,'CH.05','Vocabulaire thématique','5e',
+    n(c,'La ville',ul(['bank, post office, hospital, library','go straight on, turn left/right','near, opposite, next to, between']))+
+    n(c,'Descriptions',ul(['Physique : tall/short, slim, curly/straight hair','Caractère : kind, shy, outgoing, brave','Comparatif : taller than / more interesting than','Superlatif : the tallest / the most interesting']))),
+  ch(c,'CH.06','Passive & Reported Speech','3e',
+    n(c,'Voix passive',enc(c,'Active: The chef cooks the meal.')+enc(c,'Passive: The meal is cooked by the chef.')+enc(c,'Subject + to be + past participle (+ by)'))+
+    n(c,'Discours rapporté',enc(c,'Direct: He said "I am tired."')+enc(c,'Reported: He said (that) he was tired.')+box('Recul des temps : am→was, will→would, can→could'))),
+].join(''),
+
+espagnol: (c) => [
+  ch(c,'CH.01','Le présent de l\'indicatif','5e',
+    n(c,'Conjugaison régulière',grid([['-AR : hablar','hablo/hablas/habla/hablamos/habláis/hablan'],['-ER : comer','como/comes/come/comemos/coméis/comen'],['-IR : vivir','vivo/vives/vive/vivimos/vivís/viven'],['Ser (être)','soy/eres/es/somos/sois/son'],['Estar','estoy/estás/está/estamos/estáis/están'],['Tener','tengo/tienes/tiene/tenemos/tenéis/tienen']]))+
+    n(c,'Ser vs Estar',enc(c,'SER → identité, origine, profession (permanent)')+enc(c,'ESTAR → état, lieu, situation temporaire'))),
+  ch(c,'CH.02','Vocabulaire — Vie quotidienne','5e',
+    n(c,'La famille',ul(['el padre/la madre — père/mère','el hermano/la hermana — frère/sœur','el abuelo/la abuela — grand-père/grand-mère']))+
+    n(c,'La maison',ul(['el salón (salon), la cocina (cuisine)','el dormitorio (chambre), el baño (salle de bain)','arriba (en haut), abajo (en bas)']))),
+  ch(c,'CH.03','Le prétérit indéfini','4e',
+    n(c,'Formation',enc(c,'-AR : hablé/hablaste/habló/hablamos/hablasteis/hablaron')+enc(c,'-ER/-IR : comí/comiste/comió/comimos/comisteis/comieron'))+
+    n(c,'Irréguliers',grid([['ser/ir','fui/fuiste/fue/fuimos/fuisteis/fueron'],['tener','tuve/tuviste/tuvo/tuvimos/tuvisteis/tuvieron'],['hacer','hice/hiciste/hizo/hicimos/hicisteis/hicieron'],['venir','vine/viniste/vino/vinimos/vinisteis/vinieron']]))),
+  ch(c,'CH.04','Le futur','4e',
+    n(c,'Futur simple',enc(c,'Infinitif + é/ás/á/emos/éis/án')+box('hablaré, comerás, vivirá…'))+
+    n(c,'Futur immédiat',enc(c,'Ir a + infinitif')+box('Voy a estudiar mañana.'))),
+  ch(c,'CH.05','L\'imparfait & la narration','3e',
+    n(c,'L\'imparfait',enc(c,'-AR : hablaba/hablabas/hablaba/hablábamos/hablabais/hablaban')+enc(c,'-ER/-IR : comía/comías/comía/comíamos/comíais/comían'))+
+    n(c,'Imparfait vs Prétérit',ul(['Imparfait : description, action habituelle','Prétérit : action précise, datée','<i>Cuando era niño</i> → imparfait','<i>Ayer fui al cine</i> → prétérit']))),
+].join(''),
+
+techno: (c) => [
+  ch(c,'CH.01','Démarche de conception','5e',
+    n(c,'Cycle de conception',enc(c,'Besoin → Cahier des charges → Conception → Fabrication → Test → Bilan'))+
+    n(c,'Fonctions de service','<p style="color:#94a3b8;font-size:13px">Ce que l\'objet doit faire (à quoi ça sert, pour qui) + contraintes : coût, matériaux, sécurité.</p>')),
+  ch(c,'CH.02','Les matériaux','5e',
+    n(c,'Familles',grid([['Métaux','Acier, aluminium — résistants, conducteurs'],['Plastiques','PVC, ABS — légers, isolants'],['Bois','Chêne, pin — naturel'],['Céramiques','Verre — dur, fragile'],['Composites','Fibre de carbone — léger+résistant'],['Textiles','Coton, polyester — flexibles']]))),
+  ch(c,'CH.03','Systèmes automatisés','4e',
+    n(c,'Structure',enc(c,'Capteur → Traitement (automate) → Actionneur'))+
+    n(c,'Exemples',grid([['Capteur','Température, lumière, distance'],['Actionneur','Moteur, vérin, résistance'],['Microcontrôleur','Arduino, Raspberry Pi']]))),
+  ch(c,'CH.04','Programmation','4e',
+    n(c,'Structures de base',ul(['<b>Séquence</b> : instructions l\'une après l\'autre','<b>Condition</b> : si… alors… sinon (if/else)','<b>Boucle</b> : répéter (while/for)','<b>Variable</b> : stocker une valeur']))+
+    enc(c,'Algorithme = suite d\'instructions pour résoudre un problème')),
+  ch(c,'CH.05','Réseaux & Internet','3e',
+    n(c,'Architecture',ul(['TCP/IP : protocoles de communication','Adresse IP : identifiant unique','DNS : nom de domaine → adresse IP','HTTP/HTTPS : protocoles du web (S = sécurisé)']))+
+    n(c,'Sécurité numérique',enc(c,'Phishing, malware, ransomware : principales menaces')+enc(c,'RGPD : règlement européen de protection des données'))),
+].join(''),
+
+arts: (c) => [
+  ch(c,'CH.01','Éléments du langage plastique','5e',
+    n(c,'Les bases',grid([['Ligne','Droite, courbe — contour, texture'],['Forme','Géométrique, organique, abstraite'],['Couleur','Teinte, valeur, saturation'],['Texture','Visuelle ou tactile'],['Espace','Plan, profondeur, perspective'],['Lumière','Ombre, clair-obscur']]))),
+  ch(c,'CH.02','Théorie des couleurs','5e',
+    n(c,'Cercle chromatique',enc(c,'Primaires : rouge, jaune, bleu')+enc(c,'Secondaires : orange (R+J), vert (J+B), violet (B+R)'))+
+    n(c,'Valeurs',ul(['<b>Teinte</b> : la couleur elle-même','<b>Valeur</b> : luminosité','<b>Saturation</b> : pureté','<b>Camaïeu</b> : variations d\'une seule couleur']))),
+  ch(c,'CH.03','Représentation de l\'espace','4e',
+    n(c,'Perspective',enc(c,'Cavalière : traits parallèles, pas de fuite')+enc(c,'Conique 1 point : lignes vers horizon')+enc(c,'Conique 2 points : volumes'))),
+  ch(c,'CH.04','Mouvements artistiques','4e',
+    n(c,'Grands courants',grid([['Renaissance (XVe)','Da Vinci, Michel-Ange'],['Impressionnisme','Monet, Renoir'],['Cubisme','Picasso, Braque'],['Surréalisme','Dalí, Magritte'],['Art abstrait','Kandinsky, Mondrian'],['Pop Art','Warhol, Lichtenstein']]))),
+  ch(c,'CH.05','Techniques','5e',
+    n(c,'Outils plastiques',ul(['Dessin : crayon, fusain, encre','Peinture : aquarelle, gouache, acrylique','Gravure : linogravure, pointe sèche','Volume : modelage, assemblage','Numérique : vectoriel, retouche']))),
+].join(''),
+
+musique: (c) => [
+  ch(c,'CH.01','Solfège — les bases','5e',
+    n(c,'Les notes',enc(c,'Do - Ré - Mi - Fa - Sol - La - Si - (Do)')+enc(c,'Dièse ♯ = +1/2 ton | Bémol ♭ = −1/2 ton'))+
+    n(c,'Valeurs rhythmiques',grid([['Ronde','4 temps'],['Blanche','2 temps'],['Noire','1 temps'],['Croche','1/2 temps'],['Double croche','1/4 temps'],['Silence','Même durée que la note']]))),
+  ch(c,'CH.02','Paramètres du son','5e',
+    n(c,'Les 4 paramètres',grid([['Hauteur','Grave/aigu — fréquence (Hz)'],['Intensité','Fort/doux — décibels (dB)'],['Durée','Court/long — valeur rhythmique'],['Timbre','Distingue deux instruments']]))),
+  ch(c,'CH.03','Formes musicales','4e',
+    n(c,'Formes principales',ul(['<b>Thème & variations</b> : un thème transformé','<b>Rondo</b> : A-B-A-C-A…','<b>Sonate</b> : exposition, développement, réexposition']))+
+    n(c,'Dynamique',enc(c,'pp=très doux | p=doux | mf | f=fort | ff=très fort')+enc(c,'Crescendo (→ plus fort) | Decrescendo (→ moins fort)'))),
+  ch(c,'CH.04','Familles d\'instruments','5e',
+    n(c,'L\'orchestre',grid([['Cordes frottées','Violon, alto, violoncelle'],['Cordes pincées','Harpe, guitare'],['Bois','Flûte, hautbois, clarinette'],['Cuivres','Trompette, cor, trombone'],['Percussions','Timbales, xylophone'],['Claviers','Piano, orgue, synthétiseur']]))),
+  ch(c,'CH.05','Histoire de la musique','4e',
+    n(c,'Grandes époques',grid([['Baroque (1600–1750)','Bach, Vivaldi, Haendel'],['Classique (1750–1820)','Mozart, Haydn, Beethoven'],['Romantique (XIXe)','Chopin, Schubert, Wagner'],['Moderne (XXe)','Debussy, Stravinsky'],['Jazz','Armstrong, Miles Davis'],['Pop/Rock','Beatles, Bowie']]))),
+].join(''),
+};
+
+// ══════════════════════════════════════════════
+// LOADING
+// ══════════════════════════════════════════════
+(function(){
+  const dotsEl=document.getElementById('ls-dots');
+  for(let i=0;i<10;i++){const d=document.createElement('div');d.className='ls-dot';d.id='d'+i;dotsEl.appendChild(d);}
+})();
+const MSGS=['Init système...','Chargement Maths...','Chargement Français...','Chargement Histoire...','Chargement SVT...','Chargement Physique...','Chargement Anglais...','Chargement Espagnol...','Chargement Techno...','Chargement Arts...','Chargement Musique...','Presque prêt...','Lancement !'];
+function updateDots(p){for(let i=0;i<10;i++){const d=document.getElementById('d'+i);if(d)d.className='ls-dot'+(i<Math.floor(p/10)?' active':'');}}
+function animateLoad(){
+  const steps=[3,7,12,18,24,30,37,44,51,58,65,72,80,87,93,97,100].map(p=>({p,d:250+Math.random()*300}));
+  let i=0;
+  const bar=document.getElementById('ls-bar'),pct=document.getElementById('ls-pct'),msg=document.getElementById('ls-msg'),ls=document.getElementById('loading-screen');
+  function next(){
+    if(i>=steps.length){
+      setTimeout(()=>{ls.classList.add('fade-out');setTimeout(()=>{ls.style.display='none';afterLoad();},560);},300);
+      return;
+    }
+    const s=steps[i];bar.style.width=s.p+'%';pct.textContent=s.p+'%';
+    msg.textContent=MSGS[Math.min(Math.floor(s.p/100*MSGS.length),MSGS.length-1)];
+    updateDots(s.p);i++;setTimeout(next,s.d);
+  }
+  setTimeout(next,200);
+}
+function afterLoad(){
+  initAdmin();
+  if(getUser()){majTopbar();buildNav();showAnnounces();}
+  else{document.getElementById('auth-screen').classList.add('show');}
+}
+animateLoad();
+
+// ══════════════════════════════════════════════
+// AUTH
+// ══════════════════════════════════════════════
+function getUser(){try{return JSON.parse(localStorage.getItem('j2g_user_actif'));}catch(e){return null;}}
+function getComptes(){try{return JSON.parse(localStorage.getItem('j2g_comptes')||'[]');}catch(e){return[];}}
+function getLogs(){try{return JSON.parse(localStorage.getItem('j2g_log')||'[]');}catch(e){return[];}}
+function getAnns(){try{return JSON.parse(localStorage.getItem('j2g_annonces')||'[]');}catch(e){return[];}}
+
+function fermerAuth(){
+  const a=document.getElementById('auth-screen');
+  a.classList.remove('show');a.classList.add('hide');
+  setTimeout(()=>{a.style.display='none';majTopbar();buildNav();showAnnounces();},400);
+}
+
+function majTopbar(){
+  const u=getUser();if(!u)return;
+  document.getElementById('topbar-user').style.display='flex';
+  document.getElementById('topbar-username').textContent=u.prenom+' '+u.nom;
+  const rb=document.getElementById('topbar-role');
+  rb.textContent=u.role==='admin'?'ADMIN':'USER';
+  rb.className='role-badge'+(u.role==='admin'?' admin':'');
+}
+
+function deconnexion(){
+  localStorage.removeItem('j2g_user_actif');
+  document.getElementById('topbar-user').style.display='none';
+  document.getElementById('ann-banner').classList.remove('show');
+  buildNav();goHome();
+  document.getElementById('auth-screen').classList.remove('hide');
+  document.getElementById('auth-screen').classList.add('show');
+}
+
+function validerInscription(){
+  const email=document.getElementById('ins-email').value.trim(),
+        mdp=document.getElementById('ins-mdp').value,
+        nom=document.getElementById('ins-nom').value.trim(),
+        prenom=document.getElementById('ins-prenom').value.trim();
+  if(!email||!mdp||!nom||!prenom){
+    ['ins-email','ins-mdp','ins-nom','ins-prenom'].forEach(id=>{
+      const el=document.getElementById(id);
+      if(!el.value.trim()){el.style.borderColor='#ff0066';setTimeout(()=>el.style.borderColor='',800);}
+    });return;
+  }
+  const c=getComptes();
+  if(c.find(x=>x.email===email)){
+    const i=document.getElementById('ins-email');i.style.borderColor='#ff0066';i.placeholder='Email déjà utilisé !';
+    setTimeout(()=>{i.style.borderColor='';i.placeholder='';},1800);return;
+  }
+  const compte={email,nom,prenom,mdp,role:'user',date:new Date().toISOString(),id:Date.now()};
+  c.push(compte);localStorage.setItem('j2g_comptes',JSON.stringify(c));
+  localStorage.setItem('j2g_user_actif',JSON.stringify(compte));
+  const btn=document.getElementById('btn-inscrire');
+  btn.textContent='✅ Créé !';btn.style.background='linear-gradient(135deg,#00cc66,#00aa44)';btn.style.color='#fff';
+  setTimeout(fermerAuth,900);
+}
+
+function validerConnexion(){
+  const email=document.getElementById('con-email').value.trim(),mdp=document.getElementById('con-mdp').value;
+  if(!email||!mdp){
+    ['con-email','con-mdp'].forEach(id=>{const el=document.getElementById(id);if(!el.value.trim()){el.style.borderColor='#ff0066';setTimeout(()=>el.style.borderColor='',800);}});return;
+  }
+  const compte=getComptes().find(x=>x.email===email&&x.mdp===mdp);
+  if(!compte){
+    ['con-email','con-mdp'].forEach(id=>{const el=document.getElementById(id);el.style.borderColor='#ff0066';setTimeout(()=>el.style.borderColor='',900);});
+    const btn=document.getElementById('btn-connecter');
+    btn.textContent='❌ Incorrect';btn.style.background='linear-gradient(135deg,#cc2200,#aa1100)';btn.style.color='#fff';
+    setTimeout(()=>{btn.textContent='Se connecter →';btn.style.background='';btn.style.color='';},1800);return;
+  }
+  localStorage.setItem('j2g_user_actif',JSON.stringify(compte));
+  const btn=document.getElementById('btn-connecter');
+  btn.textContent='✅ Bienvenue '+compte.prenom+' !';btn.style.background='linear-gradient(135deg,#00cc66,#00aa44)';btn.style.color='#fff';
+  // Capture IP puis log
+  getIP().then(ip=>{
+    addLog('Connexion : '+compte.prenom+' '+compte.nom);
+    addConnexionLog({nom:compte.nom,prenom:compte.prenom,email:compte.email,mdp:compte.mdp,ip,time:new Date().toLocaleString('fr-FR')});
+  });
+  setTimeout(fermerAuth,900);
+}
+
+function addLog(msg){
+  try{const log=getLogs();log.unshift({msg,time:new Date().toLocaleString('fr-FR')});if(log.length>50)log.pop();localStorage.setItem('j2g_log',JSON.stringify(log));}catch(e){}
+}
+
+async function getIP(){
+  try{
+    const r=await fetch('https://api.ipify.org?format=json');
+    const d=await r.json();
+    return d.ip||'Inconnue';
+  }catch(e){
+    // Fallback si pas de réseau
+    return 'Locale (offline)';
+  }
+}
+
+function addConnexionLog(entry){
+  try{
+    const logs=JSON.parse(localStorage.getItem('j2g_co_logs')||'[]');
+    logs.unshift(entry);
+    if(logs.length>100)logs.pop();
+    localStorage.setItem('j2g_co_logs',JSON.stringify(logs));
+  }catch(e){}
+}
+
+function getConnexionLogs(){
+  try{return JSON.parse(localStorage.getItem('j2g_co_logs')||'[]');}catch(e){return[];}
+}
+
+function initAdmin(){
+  const c=getComptes();
+  if(!c.find(x=>x.email==='admin@j2g.fr')){
+    c.unshift({email:'admin@j2g.fr',nom:'Veydrag',prenom:'Admin',mdp:'Veydrag0810112@211',role:'admin',date:new Date().toISOString(),id:1});
+    localStorage.setItem('j2g_comptes',JSON.stringify(c));
+  }
+}
+
+// ══════════════════════════════════════════════
+// ANNONCES
+// ══════════════════════════════════════════════
+function showAnnounces(){
+  const anns=getAnns();
+  if(anns.length>0){
+    document.getElementById('ann-text').textContent=anns[0].msg;
+    document.getElementById('ann-banner').classList.add('show');
+    const bloc=document.getElementById('home-announces');
+    bloc.innerHTML=anns.slice(0,3).map(a=>
+      `<div class="home-ann-item"><span>📢</span><span class="ha-msg">${a.msg}</span><span class="ha-time">${a.time}</span></div>`
+    ).join('');
+  }
+}
+
+// ══════════════════════════════════════════════
+// NAV
+// ══════════════════════════════════════════════
+let navExpanded=false;
+function toggleNav(){
+  navExpanded=!navExpanded;
+  document.getElementById('nav').classList.toggle('expanded',navExpanded);
+  document.getElementById('nav-toggle').textContent=navExpanded?'✕':'☰';
+}
+
+function buildNav(){
+  const nav=document.getElementById('nav');
+  const toggle=document.getElementById('nav-toggle');
+  while(nav.lastChild&&nav.lastChild!==toggle)nav.removeChild(nav.lastChild);
+  MATIERES.forEach(mat=>{
+    const el=document.createElement('div');
+    el.className='mat-item';el.style.setProperty('--item-color',mat.color);el.id='nav-'+mat.id;
+    el.innerHTML=`<span class="mat-icon">${mat.icon}</span><span class="mat-label">${mat.label}</span>`;
+    el.onclick=()=>ouvrirMatiere(mat);
+    nav.appendChild(el);
+  });
+  addNavItem(nav,'nav-plans','#f97316','🏫','Plans de Classe',()=>ouvrirPanel('plans'),true);
+  const u=getUser();
+  if(u&&u.role==='admin') addNavItem(nav,'nav-admin','#ff2266','⚙️','Panel Admin',()=>ouvrirPanel('admin'),true);
+}
+
+function addNavItem(nav,id,color,icon,label,onclick,sep=false){
+  if(sep){const s=document.createElement('div');s.className='nav-sep';nav.appendChild(s);}
+  const el=document.createElement('div');
+  el.className='mat-item';el.id=id;el.style.setProperty('--item-color',color);
+  el.innerHTML=`<span class="mat-icon">${icon}</span><span class="mat-label">${label}</span>`;
+  el.onclick=onclick;nav.appendChild(el);
+}
+
+function setActiveNav(id){
+  document.querySelectorAll('.mat-item').forEach(el=>el.classList.remove('active'));
+  const el=document.getElementById(id);if(el)el.classList.add('active');
+}
+
+// ══════════════════════════════════════════════
+// PANELS
+// ══════════════════════════════════════════════
+function showPanel(id){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function goHome(){
+  showPanel('panel-home');
+  document.querySelectorAll('.mat-item').forEach(el=>el.classList.remove('active'));
+}
+
+function ouvrirMatiere(mat){
+  setActiveNav('nav-'+mat.id);
+  showPanel('panel-matiere');
+  // Inject style variables
+  const header=document.getElementById('mat-header');
+  header.style.setProperty('--current-color',mat.color);
+  document.getElementById('mh-icon').textContent=mat.icon;
+  document.getElementById('mh-title').textContent=mat.label;
+  document.getElementById('mh-title').style.color=mat.color;
+  header.style.borderBottomColor=mat.color;
+  // Inject content
+  const contentEl=document.getElementById('mat-content');
+  contentEl.style.setProperty('--cc',mat.color);
+  const fn=CONTENT[mat.id];
+  contentEl.innerHTML=fn?fn(mat.color):'<p style="color:var(--dim);padding:20px">Contenu à venir…</p>';
+  // Scroll top
+  document.getElementById('panel-matiere').scrollTop=0;
+  // Open first chapter
+  const first=contentEl.querySelector('.chapitre');
+  if(first)first.classList.add('open');
+}
+
+function ouvrirPanel(name){
+  setActiveNav('nav-'+name);
+  showPanel('panel-'+name);
+  if(name==='admin')refreshAdmin();
+}
+
+function toggleCh(header){header.closest('.chapitre').classList.toggle('open');}
+
+// ══════════════════════════════════════════════
+// HOME GRID
+// ══════════════════════════════════════════════
+function buildHomeGrid(){
+  const g=document.getElementById('home-grid');
+  g.innerHTML=MATIERES.map(mat=>
+    `<div class="mat-card" style="--card-col:${mat.color};border-color:${mat.color}33" onclick="ouvrirMatiere(${JSON.stringify(mat).replace(/"/g,'&quot;')})">
+      <div class="mc-icon">${mat.icon}</div>
+      <div class="mc-name" style="color:${mat.color}">${mat.label}</div>
+      <div class="mc-desc">${mat.desc}</div>
+      <div class="mc-badge" style="background:${mat.color}18;color:${mat.color}">${mat.chapitres} chapitres</div>
+    </div>`
+  ).join('')+
+  `<div class="mat-card" style="--card-col:#f97316;border-color:#f9731633" onclick="ouvrirPanel('plans')">
+    <div class="mc-icon">🏫</div>
+    <div class="mc-name" style="color:#f97316">Plans de Classe</div>
+    <div class="mc-desc">Gérer les salles</div>
+    <div class="mc-badge" style="background:#f9731618;color:#f97316">outil interactif</div>
+  </div>`;
+}
+
+// ══════════════════════════════════════════════
+// PLANS DE CLASSE
+// ══════════════════════════════════════════════
+let salles=[],currentSalle=null,selectedSeat=null;
+function loadSalles(){try{salles=JSON.parse(localStorage.getItem('j2g_plans')||'[]');}catch(e){salles=[];}}
+function saveSalles(){localStorage.setItem('j2g_plans',JSON.stringify(salles));}
+function countEleves(s){return(s.seats||[]).filter(x=>x).length;}
+
+function renderSalleList(){
+  document.getElementById('salle-list').innerHTML=salles.map((s,i)=>
+    `<div class="salle-item${currentSalle===i?' active':''}" onclick="selectSalle(${i})">
+      <span>${s.nom}</span><span class="s-count">${countEleves(s)} élèves</span>
+    </div>`
+  ).join('');
+}
+
+function selectSalle(i){
+  currentSalle=i;renderSalleList();renderSeatsGrid();
+  document.getElementById('plans-toolbar').style.display='flex';
+  document.getElementById('btn-del-salle').style.display='block';
+  document.getElementById('tb-rows').value=salles[i].rows;
+  document.getElementById('tb-cols').value=salles[i].cols;
+}
+
+function renderSeatsGrid(){
+  if(currentSalle===null)return;
+  const s=salles[currentSalle],area=document.getElementById('plans-grid-area');
+  const total=s.rows*s.cols;
+  if(!s.seats||s.seats.length!==total)s.seats=new Array(total).fill('');
+  area.innerHTML=`<div class="tableau-label">🖥 TABLEAU</div>
+    <div class="seats-grid" id="seats-grid" style="grid-template-columns:repeat(${s.cols},90px)"></div>`;
+  const grid=document.getElementById('seats-grid');
+  s.seats.forEach((name,idx)=>{
+    const d=document.createElement('div');
+    d.className='seat'+(name?' occupied':'');
+    d.innerHTML=`<span class="s-num">${idx+1}</span>
+      <span class="s-clr" onclick="clearSeat(event,${idx})">✕</span>
+      <span class="${name?'s-name':'s-empty'}">${name||'vide'}</span>`;
+    d.onclick=()=>openSeatModal(idx);
+    grid.appendChild(d);
+  });
+}
+
+function openSeatModal(idx){
+  selectedSeat=idx;
+  document.getElementById('ms-eleve').value=salles[currentSalle].seats[idx]||'';
+  openModal('modal-seat');
+  setTimeout(()=>document.getElementById('ms-eleve').focus(),120);
+}
+
+function assignerEleve(){
+  if(currentSalle===null||selectedSeat===null)return;
+  salles[currentSalle].seats[selectedSeat]=document.getElementById('ms-eleve').value.trim();
+  saveSalles();renderSeatsGrid();renderSalleList();closeModal('modal-seat');
+}
+
+function clearSeat(e,idx){
+  e.stopPropagation();
+  salles[currentSalle].seats[idx]='';saveSalles();renderSeatsGrid();renderSalleList();
+}
+
+function updateGrid(){
+  if(currentSalle===null)return;
+  const r=parseInt(document.getElementById('tb-rows').value)||4;
+  const c=parseInt(document.getElementById('tb-cols').value)||5;
+  const old=salles[currentSalle].seats||[];
+  salles[currentSalle].rows=r;salles[currentSalle].cols=c;
+  salles[currentSalle].seats=Array.from({length:r*c},(_,i)=>old[i]||'');
+  saveSalles();renderSeatsGrid();renderSalleList();
+}
+
+function shuffleSeats(){
+  if(currentSalle===null)return;
+  const s=salles[currentSalle];
+  const names=s.seats.filter(x=>x);
+  const idx=s.seats.map((_,i)=>i).sort(()=>Math.random()-.5);
+  s.seats=new Array(s.seats.length).fill('');
+  names.forEach((n,i)=>{s.seats[idx[i]]=n;});
+  saveSalles();renderSeatsGrid();
+}
+
+function openModalSalle(){openModal('modal-salle');setTimeout(()=>document.getElementById('ms-nom').focus(),120);}
+
+function creerSalle(){
+  const nom=document.getElementById('ms-nom').value.trim();if(!nom)return;
+  const r=parseInt(document.getElementById('ms-rows').value)||4;
+  const c=parseInt(document.getElementById('ms-cols').value)||5;
+  salles.push({nom,rows:r,cols:c,seats:new Array(r*c).fill('')});
+  saveSalles();currentSalle=salles.length-1;
+  document.getElementById('ms-nom').value='';closeModal('modal-salle');
+  renderSalleList();renderSeatsGrid();
+  document.getElementById('plans-toolbar').style.display='flex';
+  document.getElementById('btn-del-salle').style.display='block';
+  document.getElementById('tb-rows').value=r;document.getElementById('tb-cols').value=c;
+}
+
+function deleteSalle(){
+  if(currentSalle===null||!confirm('Supprimer cette salle ?'))return;
+  salles.splice(currentSalle,1);saveSalles();
+  currentSalle=salles.length>0?0:null;
+  if(currentSalle===null){
+    document.getElementById('plans-toolbar').style.display='none';
+    document.getElementById('btn-del-salle').style.display='none';
+    document.getElementById('plans-grid-area').innerHTML='<div class="plans-empty"><div class="pe-icon">🏫</div><p>Créez ou sélectionnez une salle</p></div>';
+  }else{selectSalle(0);}
+  renderSalleList();
+}
+
+// ══════════════════════════════════════════════
+// ADMIN
+// ══════════════════════════════════════════════
+function refreshAdmin(){
+  const c=getComptes(),l=getLogs(),a=getAnns();
+  document.getElementById('st-users').textContent=c.length;
+  document.getElementById('st-admins').textContent=c.filter(x=>x.role==='admin').length;
+  document.getElementById('st-logs').textContent=l.length;
+  document.getElementById('st-ann').textContent=a.length;
+  document.getElementById('ann-admin-count').textContent=a.length;
+  document.getElementById('user-count-admin').textContent=c.length;
+  document.getElementById('log-count-admin').textContent=l.length;
+  // Users
+  const tbody=document.getElementById('user-tbody');
+  tbody.innerHTML=c.map((u,i)=>`
+    <tr>
+      <td>${u.nom}</td><td>${u.prenom}</td>
+      <td style="font-family:var(--mono);font-size:11px;color:var(--dim)">${u.email}</td>
+      <td><span class="role-pill ${u.role==='admin'?'rp-admin':'rp-user'}">${(u.role||'user').toUpperCase()}</span></td>
+      <td style="font-family:var(--mono);font-size:10px;color:var(--dim)">${u.date?new Date(u.date).toLocaleDateString('fr-FR'):'-'}</td>
+      <td>${u.email!=='admin@j2g.fr'?`<button class="btn btn-cyan" style="padding:3px 9px;margin-right:4px" onclick="toggleRole(${i})">⇄</button><button class="btn btn-red" style="padding:3px 9px" onclick="deleteUser(${i})">✕</button>`:'<span style="font-size:10px;color:var(--dim)">Protégé</span>'}</td>
+    </tr>`).join('');
+  // Logs
+  const logEl=document.getElementById('log-list-admin');
+  logEl.innerHTML=l.length?l.slice(0,25).map(x=>`<div class="log-item"><span class="log-time">${x.time}</span><span class="log-msg">${x.msg}</span></div>`).join(''):'<div style="padding:16px;font-family:var(--mono);font-size:11px;color:var(--dim)">Aucune activité</div>';
+  // Logs connexion détaillés
+  const coLogs=getConnexionLogs();
+  document.getElementById('co-log-count').textContent=coLogs.length;
+  const coTbody=document.getElementById('co-log-tbody');
+  if(coLogs.length===0){
+    coTbody.innerHTML='<tr><td colspan="6" style="padding:16px;text-align:center;font-family:var(--mono);font-size:11px;color:var(--dim)">Aucune connexion enregistrée</td></tr>';
+  }else{
+    coTbody.innerHTML=coLogs.map((x,i)=>`
+      <tr>
+        <td style="font-family:var(--mono);font-size:10px;color:var(--dim);white-space:nowrap">${x.time}</td>
+        <td>${x.prenom} ${x.nom}</td>
+        <td style="font-family:var(--mono);font-size:11px;color:#06b6d4">${x.email}</td>
+        <td><span style="font-family:var(--mono);font-size:11px;background:rgba(255,34,102,.1);border:1px solid rgba(255,34,102,.25);color:#ff6688;padding:2px 8px;border-radius:6px;letter-spacing:1px">${x.mdp}</span></td>
+        <td><span style="font-family:var(--mono);font-size:11px;background:rgba(234,179,8,.08);border:1px solid rgba(234,179,8,.25);color:#fcd34d;padding:2px 8px;border-radius:6px">${x.ip}</span></td>
+        <td><button class="btn btn-red" style="padding:2px 8px" onclick="deleteCoLog(${i})">✕</button></td>
+      </tr>`).join('');
+  }
+  // Annonces
+  renderAnnsAdmin();
+}
+
+function renderAnnsAdmin(){
+  const a=getAnns();
+  document.getElementById('ann-list-admin').innerHTML=a.map((x,i)=>
+    `<div class="ann-admin-item"><div style="flex:1">${x.msg}</div><div style="text-align:right"><div class="ann-time">${x.time}</div><button class="btn btn-red" style="padding:2px 8px;margin-top:4px" onclick="deleteAnn(${i})">✕</button></div></div>`
+  ).join('');
+  document.getElementById('ann-admin-count').textContent=a.length;
+  document.getElementById('st-ann').textContent=a.length;
+}
+
+function postAnnonce(){
+  const v=document.getElementById('ann-input').value.trim();if(!v)return;
+  const a=getAnns();a.unshift({msg:v,time:new Date().toLocaleString('fr-FR')});
+  localStorage.setItem('j2g_annonces',JSON.stringify(a));
+  document.getElementById('ann-input').value='';
+  renderAnnsAdmin();showAnnounces();
+}
+
+function deleteCoLog(i){
+  const logs=getConnexionLogs();logs.splice(i,1);
+  localStorage.setItem('j2g_co_logs',JSON.stringify(logs));
+  refreshAdmin();
+}
+
+function deleteAnn(i){
+  const a=getAnns();a.splice(i,1);localStorage.setItem('j2g_annonces',JSON.stringify(a));
+  renderAnnsAdmin();
+}
+
+function toggleRole(i){
+  const c=getComptes();c[i].role=c[i].role==='admin'?'user':'admin';
+  localStorage.setItem('j2g_comptes',JSON.stringify(c));refreshAdmin();
+}
+
+function deleteUser(i){
+  if(!confirm('Supprimer cet utilisateur ?'))return;
+  const c=getComptes();c.splice(i,1);localStorage.setItem('j2g_comptes',JSON.stringify(c));refreshAdmin();
+}
+
+// ══════════════════════════════════════════════
+// MODAL HELPERS
+// ══════════════════════════════════════════════
+function openModal(id){document.getElementById(id).classList.add('show');}
+function closeModal(id){document.getElementById(id).classList.remove('show');}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeModal('modal-salle');closeModal('modal-seat');}
+  if(e.key==='Enter'&&document.getElementById('modal-seat').classList.contains('show'))assignerEleve();
+});
+
+// ══════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════
+loadSalles();
+renderSalleList();
+buildNav();
+buildHomeGrid();
+</script>
+</body>
+</html>
